@@ -29,167 +29,241 @@ body {
     font-family: 'Raleway', Arial, sans-serif;
     font-weight: 400;
     color: #000000;
-    background-color: #f0f0f0;
+    background-color: #ffffff;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    justify-content: center;
     min-height: 100vh;
 }
 
-.logo-placeholder {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: 700;
-    font-size: 24px;
-    color: #fff;
-    background-color: #000;
-    width: 100%;
-    height: 100%;
-}
-
-.header {
-    position: relative;
+.page-wrapper {
     width: 1100px;
-    height: 293px;
     background-color: #ffffff;
 }
 
+.header {
+    width: 1100px;
+    height: 293px;
+    padding: 40px 50px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+}
+
 .header-nav {
-    position: absolute;
-    top: 133px;
-    left: 50px;
+    display: flex;
+    align-items: center;
+    margin-top: 93px;
 }
 
 .header-nav-list {
     display: flex;
     align-items: center;
     gap: 15px;
+    padding: 0;
+    margin: 0;
+}
+
+.header-nav-item {
+    display: flex;
+    align-items: center;
+}
+
+.header-nav-item:not(:last-child)::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border: 0.5px solid #000000;
+    border-radius: 50%;
+    margin-left: 15px;
+    flex-shrink: 0;
 }
 
 .header-nav-link {
     font-size: 18px;
     line-height: 100%;
     white-space: nowrap;
+    transition: opacity 0.3s;
+}
+
+.header-nav-link.active {
+    font-weight: 500;
 }
 
 .header-nav-link:hover {
-    text-decoration: underline;
-}
-
-.header-nav-separator {
-    display: block;
-    width: 6px;
-    height: 6px;
-    border: 0.5px solid #000000;
-    border-radius: 50%;
+    opacity: 0.7;
 }
 
 .header-logo-link {
     position: absolute;
     top: 92px;
-    left: 478px;
+    left: 50%;
+    transform: translateX(-50%);
     display: block;
     width: 148px;
     height: 105px;
 }
 
-.header-contacts {
-    position: absolute;
-    top: 95px;
-    left: 810px;
+.header-logo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.contacts {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    align-items: flex-start;
     font-style: normal;
-    max-width: 240px;
+    width: 240px;
+    margin-top: 55px;
+    margin-left: auto;
 }
 
-.header-contacts-link {
-    font-size: 16px;
-    line-height: 1.3;
+.contacts-link {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0;
+    color: #000000;
     text-decoration: underline;
     text-underline-offset: 2px;
+    display: block;
+    margin: 0;
+    padding: 0;
 }
 
-.header-contacts-address {
-    font-size: 16px;
-    line-height: 1.3;
+.contacts-link:hover {
+    text-decoration: none;
 }
 
-.main {
-    width: 1100px;
-    background-color: #ffffff;
+.contacts-address {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24.3px;
+    letter-spacing: 0;
+    color: #000000;
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+    margin-top: 1px;
 }
 
 .hero {
     position: relative;
     width: 1100px;
-    height: 757px;
+    min-height: 757px;
     background-image: url('../images/lotus-flower.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.4);
-    padding: 80px 50px 40px;
+    padding: 165px 50px 40px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .hero-title {
-    display: flex;
-    flex-direction: column;
-    font-weight: 400;
-    line-height: 1.1;
+    position: relative;
+    width: 1000px;
+    height: 385px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 100px;
+    line-height: 115%;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     color: #ffffff;
+    margin: 0;
+    padding: 0;
 }
 
 .hero-word {
-    font-size: 115px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    position: absolute;
+    display: block;
 }
 
-.hero-word--first {
-    margin-left: 0;
+.hero-word--start {
+    top: 0;
+    left: 0;
+    width: 286px;
+    overflow: hidden;
 }
 
-.hero-word--second {
-    margin-left: 330px;
+.hero-word--middle {
+    top: 135px;
+    left: 330.5px;
+    width: 339px;
+    overflow: hidden;
 }
 
-.hero-word--third {
-    margin-left: 613px;
+.hero-word--end {
+    top: 270px;
+    left: 613px;
+    width: 387px;
+    overflow: hidden;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+    width: 1000px;
+    height: 51px;
 }
 
 .hero-subtitle {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 637px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
     font-size: 22px;
     line-height: 28px;
+    letter-spacing: 0;
     text-transform: uppercase;
     color: #ffffff;
+    flex-grow: 1;          /* Растягивает блок на всё доступное пространство */
+    width: auto;           /* Убираем фиксированную ширину 637px */
+    text-align: center;    /* Центрируем текст внутри блока */
+    margin: 0;
     white-space: nowrap;
+    flex-grow: 1;
+    width: 100%; /* Или auto */
+    text-align: center;   /* Запрещает перенос строки */
 }
 
 .hero-button {
-    position: absolute;
-    bottom: 40px;
-    right: 50px;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 256px;
     height: 51px;
     border: 1px solid #ffffff;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
     font-size: 16px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #ffffff;
     transition: background-color 0.3s ease, color 0.3s ease;
+    flex-shrink: 0;
 }
 
 .hero-button:hover {
@@ -198,7 +272,11 @@ body {
 }
 
 .lots {
-    padding: 60px 40px 80px;
+    width: 1052px;
+    margin-left: 24px;
+    margin-top: 180px;
+    padding: 0 0 80px;
+    background-color: #ffffff;
 }
 
 .lots-title {
@@ -211,12 +289,20 @@ body {
 
 .lots-list {
     display: flex;
+    flex-wrap: wrap;
     gap: 9px;
-    margin-bottom: 60px;
+    margin-bottom: 0;
+    padding: 0;
 }
 
 .lots-item {
     width: 334px;
+    flex-shrink: 0;
+}
+
+.lots-link-card {
+    display: block;
+    height: 100%;
 }
 
 .lot-card {
@@ -226,86 +312,82 @@ body {
     display: flex;
     flex-direction: column;
     color: #ffffff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-.lot-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.3);
-    z-index: 1;
-}
-
-.lot-card-title,
-.lot-card-description {
+.lot-card-content {
     position: relative;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Растягивает контент на всю высоту */
 }
 
 .lot-card-title {
-    font-family: 'Raleway', Arial, sans-serif;
-    font-weight: 700; 
-    font-style: normal; 
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
     font-size: 22px;
     line-height: 120%;
-    letter-spacing: 0%;
+    letter-spacing: 0;
     text-transform: uppercase;
     text-decoration: underline;
-    text-decoration-style: solid;
-    text-decoration-thickness: 1px; 
-    text-underline-offset: 4px; 
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     margin-bottom: 20px;
+    width: 254px;
 }
 
 .lot-card-description {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
     font-size: 20px;
     line-height: 120%;
-    margin-top: auto;
+    letter-spacing: 0;
+    margin-top: auto; /* Прижимает к низу */
+    width: 254px;
 }
+
 .lots-item:nth-child(1) .lot-card {
     background-image: url('../images/photo.png');
-    background-size: cover;
-    background-position: center;
 }
 
 .lots-item:nth-child(2) .lot-card {
     background-image: url('../images/photo2.jpg');
-    background-size: cover;
-    background-position: center;
 }
 
 .lots-item:nth-child(3) .lot-card {
     background-image: url('../images/photo-3.png');
-    background-size: cover;
-    background-position: center;
 }
 
-.lots-link {
+.lots-more {
     display: inline-block;
+    margin-top: 60px;
     font-size: 20px;
     line-height: 100%;
-    text-transform: lowercase;
     text-decoration: underline;
     text-underline-offset: 4px;
     transition: opacity 0.3s ease;
 }
 
-.lots-link:hover {
+.lots-more:hover {
     opacity: 0.7;
 }
 
 .about {
-    position: relative;
     width: 1052px;
-    min-height: 595px;
-    margin: 40px 0 40px 24px;
-    padding: 35px 0 0 47px;
+    margin-left: 24px;
+    margin-top: 120px;
+    padding: 35px 0 35px 47px;
+    display: flex;
+    gap: 63px;
+    align-items: flex-start;
+    background-color: #ffffff;
 }
 
 .about-logo {
-    position: absolute;
-    top: 35px;
-    left: 47px;
+    flex-shrink: 0;
     width: 240px;
     height: 240px;
     background-color: #000000;
@@ -314,28 +396,39 @@ body {
     justify-content: center;
     align-items: center;
     overflow: hidden;
+    margin-top: 35px;
+}
+
+.about-logo-image {
+    width: 120px;
+    height: auto;
 }
 
 .about-content {
-    position: absolute;
-    top: 3px;
-    left: 350px;
-    width: 693px;
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
+    max-width: 693px;
+    margin-top: 98px;
 }
 
 .about-title {
+    font-family: 'Raleway', sans-serif;
     font-weight: 700;
     font-size: 40px;
     line-height: 100%;
+    letter-spacing: 0;
     text-transform: uppercase;
     margin-bottom: 30px;
 }
 
 .about-text {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
     font-size: 20px;
     line-height: 24px;
+    letter-spacing: 0;
+    color: #000000;
 }
 
 .about-text + .about-text {
@@ -343,216 +436,53 @@ body {
 }
 
 .footer {
-    position: relative;
     width: 1100px;
-    min-height: 260px;
-    padding: 40px 0 80px;
+    min-height: 180px;
+    padding: 40px 50px 80px;
     background-color: #ffffff;
-    border-top: 1px solid #eeeeee;
-}
-
-.footer-contacts {
-    position: absolute;
-    top: 40px;
-    left: 50px;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-    max-width: 264.57px;
-    font-style: normal;
+    align-items: flex-start; /* Выравниваем все элементы по верхнему краю */
+    margin-top: 180px;
 }
 
-.footer-contacts-link,
-.footer-contacts-address {
-    font-size: 18px;
-    line-height: 24.3px;
-}
-
-.footer-contacts-link {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-.footer-contacts-link:hover {
-    text-decoration: none;
+.footer .contacts {
+    width: 264.57px;
+    margin-top: 0;
 }
 
 .footer-nav {
-    position: absolute;
-    top: 41px;
-    left: 468.6px;
     width: 163.9px;
+    margin-left: 154.03px;
+    margin-top: 0;
 }
 
 .footer-nav-list {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 0;
+    padding: 0;
+    margin: 0;
 }
 
 .footer-nav-link {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
     font-size: 18px;
-    line-height: 24.3px;
+    line-height: 21px;
+    letter-spacing: 0;
+    text-align: center;
     text-decoration: underline;
     text-underline-offset: 2px;
-}
-
-.footer-nav-link:hover {
-    text-decoration: none;
+    color: #000000;
+    display: block;
 }
 
 .footer-social {
-    position: absolute;
-    top: 41px;
-    left: 810px;
+    width: 240px;
+    margin-left: 177.5px;
     display: flex;
     gap: 48px;
-}
-
-.footer-social-link {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid #000000;
-    border-radius: 50%;
-    color: #000000;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.footer-social-link:hover {
-    background-color: #000000;
-    color: #ffffff;
-}
-
-.footer-social-icon {
-    width: 24px;
-    height: 24px;
-}
-
-@media (max-width: 1150px) {
-    .header,
-    .main,
-    .hero,
-    .footer {
-        width: 100%;
-    }
-
-    .about {
-        width: 100%;
-        margin-left: 0;
-    }
-}
-
-@media (max-width: 768px) {
-    .header {
-        height: auto;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .header-nav,
-    .header-logo-link,
-    .header-contacts {
-        position: static;
-        width: 100%;
-        text-align: center;
-        align-items: center;
-    }
-
-    .header-nav-list {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .header-nav-separator {
-        display: none;
-    }
-
-    .hero {
-        height: auto;
-        padding: 40px 20px;
-    }
-
-    .hero-word {
-        font-size: 40px;
-    }
-
-    .hero-word--second {
-        margin-left: 10%;
-    }
-
-    .hero-word--third {
-        margin-left: 20%;
-    }
-
-    .hero-subtitle {
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 20px;
-        white-space: normal;
-    }
-
-    .hero-button {
-        position: static;
-        margin-top: 20px;
-        width: 100%;
-    }
-
-    .lots {
-        padding: 40px 20px;
-    }
-
-    .lots-list {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .lots-item {
-        width: 100%;
-    }
-
-    .about {
-        min-height: auto;
-        padding: 40px 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .about-logo {
-        position: static;
-        margin-bottom: 20px;
-    }
-
-    .about-content {
-        position: static;
-        width: 100%;
-        text-align: center;
-    }
-
-    .footer {
-        min-height: auto;
-        padding: 40px 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-    }
-
-    .footer-contacts,
-    .footer-nav,
-    .footer-social {
-        position: static;
-        width: 100%;
-        align-items: center;
-        text-align: center;
-    }
+    padding: 0;
+    margin-top: 0;
 }
