@@ -42,18 +42,17 @@ body {
 
 .header {
     width: 1100px;
-    height: 293px;
-    padding: 40px 50px;
+    padding: 40px 50px 96px;
     background-color: #ffffff;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
 }
 
 .header-nav {
     display: flex;
     align-items: center;
+    justify-self: start;
     margin-top: 93px;
 }
 
@@ -83,13 +82,15 @@ body {
 
 .header-nav-link {
     font-size: 18px;
-    line-height: 100%;
+    line-height: 22px;
     white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 2px;
     transition: opacity 0.3s;
 }
 
 .header-nav-link.active {
-    font-weight: 500;
+    text-decoration: none;
 }
 
 .header-nav-link:hover {
@@ -97,13 +98,11 @@ body {
 }
 
 .header-logo-link {
-    position: absolute;
-    top: 92px;
-    left: 50%;
-    transform: translateX(-50%);
     display: block;
+    justify-self: center;
     width: 148px;
     height: 105px;
+    margin-top: 52px;
 }
 
 .header-logo-image {
@@ -118,15 +117,15 @@ body {
     align-items: flex-start;
     font-style: normal;
     width: 240px;
+    justify-self: end;
     margin-top: 55px;
-    margin-left: auto;
 }
 
 .contacts-link {
     font-family: 'Raleway', sans-serif;
     font-weight: 400;
     font-size: 18px;
-    line-height: 24px;
+    line-height: 24.3px;
     letter-spacing: 0;
     color: #000000;
     text-decoration: underline;
@@ -150,7 +149,6 @@ body {
     text-decoration: none;
     margin: 0;
     padding: 0;
-    margin-top: 1px;
 }
 
 .hero {
@@ -161,7 +159,7 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    padding: 165px 50px 40px;
+    padding: 165px 50px 50px;
     display: flex;
     flex-direction: column;
 }
@@ -169,7 +167,7 @@ body {
 .overlay {
     position: absolute;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(0, 0, 0, 0.6);
     z-index: 1;
 }
 
@@ -182,14 +180,12 @@ body {
 }
 
 .hero-title {
-    position: relative;
-    width: 1000px;
-    height: 385px;
+    width: 100%;
     font-family: 'Raleway', sans-serif;
     font-weight: 700;
     font-size: 100px;
     line-height: 115%;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
     color: #ffffff;
     margin: 0;
@@ -197,38 +193,37 @@ body {
 }
 
 .hero-word {
-    position: absolute;
     display: block;
 }
 
 .hero-word--start {
-    top: 0;
-    left: 0;
-    width: 286px;
-    overflow: hidden;
+    text-align: left;
 }
 
 .hero-word--middle {
-    top: 135px;
-    left: 330.5px;
-    width: 339px;
-    overflow: hidden;
+    text-align: center;
+    margin-top: 20px;
+    /* Вертикальная компенсация хвостового letter-spacing:
+       CSS добавляет его после последнего символа, из-за чего центр
+       текста смещается влево. Отрицательный отступ возвращает
+       центровку к геометрии макета. */
+    margin-right: -0.3em;
 }
 
 .hero-word--end {
-    top: 270px;
-    left: 613px;
-    width: 387px;
-    overflow: hidden;
+    text-align: right;
+    margin-top: 20px;
+    /* То же для правого края: без компенсации текст окажется
+       на 0.3em левее правой границы контейнера. */
+    margin-right: -0.3em;
 }
 
 .hero-bottom {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     margin-top: auto;
-    width: 1000px;
-    height: 51px;
+    width: 100%;
 }
 
 .hero-subtitle {
@@ -236,17 +231,13 @@ body {
     font-weight: 400;
     font-size: 22px;
     line-height: 28px;
-    letter-spacing: 0;
+    /* Трекинг подобран так, чтобы строка заняла всю ширину блока 637px:
+       без него текст занимает 525.8px, с ним — 636.5px. */
+    letter-spacing: 0.129em;
     text-transform: uppercase;
     color: #ffffff;
-    flex-grow: 1;          /* Растягивает блок на всё доступное пространство */
-    width: auto;           /* Убираем фиксированную ширину 637px */
-    text-align: center;    /* Центрируем текст внутри блока */
+    width: 637px;
     margin: 0;
-    white-space: nowrap;
-    flex-grow: 1;
-    width: 100%; /* Или auto */
-    text-align: center;   /* Запрещает перенос строки */
 }
 
 .hero-button {
@@ -254,11 +245,13 @@ body {
     justify-content: center;
     align-items: center;
     width: 256px;
-    height: 51px;
+    min-height: 51px;
+    padding: 0 16px;
     border: 1px solid #ffffff;
     font-family: 'Raleway', sans-serif;
     font-weight: 400;
     font-size: 16px;
+    line-height: 100%;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #ffffff;
@@ -275,16 +268,15 @@ body {
     width: 1052px;
     margin-left: 24px;
     margin-top: 180px;
-    padding: 0 0 80px;
     background-color: #ffffff;
 }
 
 .lots-title {
     font-weight: 700;
     font-size: 40px;
-    line-height: 100%;
+    line-height: normal;
     text-transform: uppercase;
-    margin-bottom: 27px;
+    margin: 0 0 27px 40px;
 }
 
 .lots-list {
@@ -307,8 +299,8 @@ body {
 
 .lot-card {
     position: relative;
-    min-height: 596px;
-    padding: 48px 40px 40px;
+    height: 100%;
+    padding: 48px 40px;
     display: flex;
     flex-direction: column;
     color: #ffffff;
@@ -329,13 +321,14 @@ body {
     font-family: 'Raleway', sans-serif;
     font-weight: 700;
     font-size: 22px;
-    line-height: 120%;
+    /* В макете высоты 82 и 110 при 3 и 4 строках — это 27.5px на строку. */
+    line-height: 27.5px;
     letter-spacing: 0;
     text-transform: uppercase;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     width: 254px;
 }
 
@@ -362,10 +355,10 @@ body {
 }
 
 .lots-more {
-    display: inline-block;
-    margin-top: 60px;
+    display: block;
+    margin: 30px 0 0 40px;
     font-size: 20px;
-    line-height: 100%;
+    line-height: 1.15;
     text-decoration: underline;
     text-underline-offset: 4px;
     transition: opacity 0.3s ease;
@@ -379,9 +372,9 @@ body {
     width: 1052px;
     margin-left: 24px;
     margin-top: 120px;
-    padding: 35px 0 35px 47px;
+    padding: 35px 0 13px 47px;
     display: flex;
-    gap: 63px;
+    gap: 72px;
     align-items: flex-start;
     background-color: #ffffff;
 }
@@ -389,19 +382,18 @@ body {
 .about-logo {
     flex-shrink: 0;
     width: 240px;
-    height: 240px;
+    aspect-ratio: 1;
     background-color: #000000;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    margin-top: 35px;
 }
 
 .about-logo-image {
-    width: 120px;
-    height: auto;
+    width: 148px;
+    height: 114px;
 }
 
 .about-content {
@@ -409,6 +401,8 @@ body {
     flex-direction: column;
     flex-grow: 1;
     max-width: 693px;
+    /* Заголовок встаёт по середине чёрного круга: 35 + 98 + 23.5 = 156.5
+       при центре круга 155. */
     margin-top: 98px;
 }
 
@@ -416,10 +410,10 @@ body {
     font-family: 'Raleway', sans-serif;
     font-weight: 700;
     font-size: 40px;
-    line-height: 100%;
+    line-height: normal;
     letter-spacing: 0;
     text-transform: uppercase;
-    margin-bottom: 30px;
+    margin: 0 0 90px;
 }
 
 .about-text {
@@ -432,17 +426,17 @@ body {
 }
 
 .about-text + .about-text {
-    margin-top: 20px;
+    margin-top: 24px;
 }
 
 .footer {
     width: 1100px;
-    min-height: 180px;
-    padding: 40px 50px 80px;
+    height: 180px;
+    padding: 41px 50px;
     background-color: #ffffff;
     display: flex;
     align-items: flex-start; /* Выравниваем все элементы по верхнему краю */
-    margin-top: 180px;
+    margin-top: 183px;
 }
 
 .footer .contacts {
@@ -452,6 +446,7 @@ body {
 
 .footer-nav {
     width: 163.9px;
+    height: 64px;
     margin-left: 154.03px;
     margin-top: 0;
 }
@@ -485,4 +480,14 @@ body {
     gap: 48px;
     padding: 0;
     margin-top: 0;
+}
+
+.footer-social-link {
+    display: block;
+}
+
+.footer-social-icon {
+    display: block;
+    width: 48px;
+    height: 48px;
 }
