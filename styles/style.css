@@ -231,12 +231,16 @@ body {
     font-weight: 400;
     font-size: 22px;
     line-height: 28px;
-    /* Трекинг подобран так, чтобы строка заняла всю ширину блока 637px:
-       без него текст занимает 525.8px, с ним — 636.5px. */
-    letter-spacing: 0.129em;
+    /* По макету трекинг нулевой, а строка растянута широкими пробелами
+       между словами (в макете просвет между словами ~28px). */
+    letter-spacing: 0;
+    word-spacing: 18.5px;
     text-transform: uppercase;
     color: #ffffff;
     width: 637px;
+    /* Строка в макете занимает 634px при ширине блока 637px — запас 3px,
+       поэтому фиксируем одну строку, чтобы метрики шрифта не давали перенос. */
+    white-space: nowrap;
     margin: 0;
 }
 
@@ -250,9 +254,10 @@ body {
     border: 1px solid #ffffff;
     font-family: 'Raleway', sans-serif;
     font-weight: 400;
-    font-size: 16px;
+    font-size: 22px;
     line-height: 100%;
-    letter-spacing: 0.1em;
+    letter-spacing: 0;
+    text-align: center;
     text-transform: uppercase;
     color: #ffffff;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -267,7 +272,8 @@ body {
 .lots {
     width: 1052px;
     margin-left: 24px;
-    margin-top: 180px;
+    /* Отступ от hero уменьшен на высоту строки заголовка (47px) — как в макете. */
+    margin-top: 133px;
     background-color: #ffffff;
 }
 
@@ -282,13 +288,15 @@ body {
 .lots-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px;
+    justify-content: space-between;
     margin-bottom: 0;
     padding: 0;
 }
 
 .lots-item {
     width: 334px;
+    /* Высота карточки по макету — совпадает с пропорцией фонового изображения 334×596. */
+    height: 596px;
     flex-shrink: 0;
 }
 
@@ -321,8 +329,8 @@ body {
     font-family: 'Raleway', sans-serif;
     font-weight: 700;
     font-size: 22px;
-    /* В макете высоты 82 и 110 при 3 и 4 строках — это 27.5px на строку. */
-    line-height: 27.5px;
+    /* Шаг строки заголовка по макету — 26px. */
+    line-height: 26px;
     letter-spacing: 0;
     text-transform: uppercase;
     text-decoration: underline;
@@ -356,7 +364,7 @@ body {
 
 .lots-more {
     display: block;
-    margin: 30px 0 0 40px;
+    margin: 31px 0 0 40px;
     font-size: 20px;
     line-height: 1.15;
     text-decoration: underline;
@@ -372,7 +380,7 @@ body {
     width: 1052px;
     margin-left: 24px;
     margin-top: 120px;
-    padding: 35px 0 13px 47px;
+    padding: 35px 0 0 47px;
     display: flex;
     gap: 72px;
     align-items: flex-start;
@@ -400,10 +408,13 @@ body {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
+    /* Колонка текста по макету — 688px (правый край абзаца 1047px).
+       +5px компенсируют разницу метрик шрифта: в WebKit строка
+       «…сейчас без этих лотов» занимает 692px против 688px в макете,
+       без запаса слово «лотов» падает на следующую строку. */
     max-width: 693px;
-    /* Заголовок встаёт по середине чёрного круга: 35 + 98 + 23.5 = 156.5
-       при центре круга 155. */
-    margin-top: 98px;
+    /* Заголовок по макету: 35 + 101 + 23.5 = 159.5 при центре круга 155. */
+    margin-top: 101px;
 }
 
 .about-title {
@@ -413,7 +424,7 @@ body {
     line-height: normal;
     letter-spacing: 0;
     text-transform: uppercase;
-    margin: 0 0 90px;
+    margin: 0 0 100px;
 }
 
 .about-text {
@@ -431,12 +442,15 @@ body {
 
 .footer {
     width: 1100px;
+    /* Фрейм подвала по макету: 1100×180, top 2848px от начала страницы. */
     height: 180px;
-    padding: 41px 50px;
+    /* Контент в макете прижат к верхней кромке фрейма (в кропе он на y=1). */
+    padding: 0 50px;
     background-color: #ffffff;
     display: flex;
     align-items: flex-start; /* Выравниваем все элементы по верхнему краю */
-    margin-top: 183px;
+    /* Предыдущий блок заканчивается на 2622px: 2622 + 226 = 2848. */
+    margin-top: 226px;
 }
 
 .footer .contacts {
@@ -446,7 +460,6 @@ body {
 
 .footer-nav {
     width: 163.9px;
-    height: 64px;
     margin-left: 154.03px;
     margin-top: 0;
 }
